@@ -1,8 +1,17 @@
+export type LedgerLink = {
+  label: string;
+  href: string;
+};
+
 export type LedgerRow = {
   name: string;
   role: string;
   year: string;
   details: string[];
+  // Only when the thing is actually reachable. A row with no links is a claim
+  // you can only check in the interview, and that is the honest option for
+  // anything private.
+  links?: LedgerLink[];
 };
 
 export type LedgerGroup = {
@@ -81,11 +90,26 @@ export const ledger: LedgerGroup[] = [
       {
         name: "Job-Hub",
         role: "Search automation",
-        year: "2025",
+        year: "2025–now",
         details: [
-          "Playwright scrapers pull from eight job portals every day on a GitHub Action.",
-          "Claude scores each posting against my own criteria; PocketBase keeps the board.",
+          "Playwright and API scrapers pull from eight job portals; Claude scores every posting against my own criteria and hides the ones under the bar.",
+          "Runs as a container on the homelab against the shared Postgres, scraper on a timer, Telegram bot for the notifications.",
           "Built because applying by hand is a data problem pretending to be a chore.",
+          "Not public: it holds my own applications and CVs.",
+        ],
+      },
+      {
+        name: "chessv",
+        role: "Python · OpenCV · computer vision",
+        year: "2026",
+        details: [
+          "Reads a chess game off a phone video: finds the board by itself, measures occupancy square by square, then searches legal moves until they explain what the camera saw.",
+          "Output is a legal PGN plus a viewer that steps through the reconstructed position next to the real frame, with the plies it had to infer marked as inferred.",
+          "Proven on a 51-move, 41-minute game: 94% mean per-position match, 77 positions seen and 25 plies filled in where a hand covered the board.",
+        ],
+        links: [
+          { label: "Live demo", href: "https://marcop96.github.io/chessv/" },
+          { label: "Code", href: "https://github.com/marcop96/chessv" },
         ],
       },
       {

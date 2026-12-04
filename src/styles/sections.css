@@ -248,6 +248,14 @@
   max-width: 52ch;
 }
 
+.ledger__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-block-end: 10px;
+  font-size: var(--step-small);
+}
+
 .ledger__detail li {
   font-size: var(--step-small);
   line-height: 1.55;
