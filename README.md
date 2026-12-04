@@ -16,9 +16,10 @@ A single static page. Seven sections, each one a claim with its proof:
 2. **Letter** — signed, in the first person, with the facts a recruiter in Germany
    actually needs (where I am, languages, right to work).
 3. **Service record** — jobs and projects as a ledger. Native `<details>`, no JS.
-4. **It runs on a laptop** — four interface fragments built in HTML (`docker ps`,
-   Cloudflare tunnel ingress, PocketBase collections, Grafana) and a working
-   Pi-hole DNS simulator: type a hostname, see which regex rule blocks it and why.
+4. **It runs on a laptop** — four interface fragments built in HTML from the box's
+   own output: `docker ps`, `tailscale serve`, `\dt` in Postgres, and the dump
+   directory next to its restore-drill result. Everything is dated, because the
+   machine has no public listener and a number without a date rots into a lie.
 5. **The toolbelt** — each tool with where I actually used it.
 6. **Contact** — a full yellow field.
 7. **Footer** — one line.
@@ -30,9 +31,10 @@ Design notes live in `docs/superpowers/specs/`. Open work lives in `docs/PENDING
 [Astro](https://astro.build) with zero framework runtime, and
 [Jost](https://fonts.google.com/specimen/Jost) self-hosted through `@fontsource`.
 No Tailwind, no CSS framework, no client-side router. The only JavaScript shipped
-is two small modules: the DNS simulator and a section-entrance observer.
+is one small module: a section-entrance observer.
 
-Total payload: about 7.5 KB of HTML and 4.4 KB of CSS, gzipped.
+Total payload: about 7.0 KB of HTML and 3.2 KB of CSS, gzipped. The only
+JavaScript is the section-entrance observer.
 
 ## Commands
 

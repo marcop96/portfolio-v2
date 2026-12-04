@@ -51,10 +51,10 @@ const experience = [
 ];
 
 const homelab = [
-  "Self-hosted on Ubuntu Server, on a laptop that stopped being fast enough for anything else. Up 214 days.",
-  "Four Docker services with restart policies and named volumes: Pi-hole for DNS filtering, PocketBase for databases, Grafana for monitoring, cloudflared for ingress.",
-  "Published through Cloudflare Tunnels instead of port forwarding, so nothing on the router is exposed.",
-  "Grafana watches the server and a desktop host; Pi-hole runs 13 regex rules across three blocklists.",
+  "Self-hosted on Debian, on a laptop that stopped being fast enough for anything else. Two containers, both with a memory cap, a healthcheck and a restart policy.",
+  "One Postgres cluster holding a database and a dedicated role per project, bound to loopback; each project's schema is a numbered, checksummed migration in its repo.",
+  "Nightly pg_dump of every database in the cluster, validated with pg_restore --list before it is kept, plus a monthly drill that restores one into a scratch database.",
+  "Nothing port-forwarded and no public hostname: Tailscale, tailnet-only, with a subnet route for the LAN.",
 ];
 
 const skillGroups = [
@@ -68,11 +68,11 @@ const skillGroups = [
   },
   {
     label: "Containers & servers",
-    items: "Docker, Docker Compose, volumes and restart policies, Ubuntu Server",
+    items: "Docker, Docker Compose, volumes and restart policies, Debian",
   },
   {
     label: "Network",
-    items: "DNS and DHCP, Pi-hole, Cloudflare Tunnel, LAN diagnostics",
+    items: "DNS and DHCP, Tailscale, LAN diagnostics, PostgreSQL (one role per project)",
   },
   {
     label: "Support tooling",
@@ -80,7 +80,7 @@ const skillGroups = [
   },
   {
     label: "Build",
-    items: "Bash, Python, TypeScript, Vue, Git, Grafana",
+    items: "Bash, Python, TypeScript, Vue, Git, pg_dump and restore drills",
   },
 ];
 
@@ -133,9 +133,9 @@ const education = [
           for a 25-person company in Berlin. Sole point of contact for endpoints,
           the office network and roughly 25 tickets a week across Windows, macOS
           and Linux, and the administrator of its Microsoft 365, Entra ID and
-          Active Directory. I also run a self-hosted homelab on Ubuntu Server
-          with Docker, Pi-hole and Cloudflare Tunnels, because I would rather
-          understand what I support than relay it to a vendor.
+          Active Directory. I also run a self-hosted homelab on Debian with
+          Docker, Postgres and verified, restore-tested backups, because I would
+          rather understand what I support than relay it to a vendor.
         </p>
       </section>
 

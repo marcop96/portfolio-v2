@@ -1,9 +1,9 @@
 ---
 import DockerTable from "./fragments/DockerTable.astro";
-import CloudflareIngress from "./fragments/CloudflareIngress.astro";
-import PocketBaseList from "./fragments/PocketBaseList.astro";
-import DnsInstrument from "./fragments/DnsInstrument.astro";
-import { host } from "../content/homelab";
+import TailscaleIngress from "./fragments/TailscaleIngress.astro";
+import PostgresTables from "./fragments/PostgresTables.astro";
+import BackupLedger from "./fragments/BackupLedger.astro";
+import { host, snapshot } from "../content/homelab";
 ---
 
 <section class="section homelab" aria-labelledby="homelab-title">
@@ -14,9 +14,10 @@ import { host } from "../content/homelab";
 
     <div class="homelab__text">
       <p>
-        An old laptop that stopped being fast enough for anything else, with
-        Ubuntu Server on it. Everything runs in Docker, and everything was put
-        back automatically the last time the power went out.
+        An old Lenovo that stopped being fast enough for anything else, with
+        Debian on it. Two containers, both with a memory cap and a healthcheck,
+        both <code>restart: unless-stopped</code> — so a power cut is not an
+        incident, it is a boot.
       </p>
       <p class="homelab__fact">{host.uptimeDays} days since the last reboot.</p>
     </div>
@@ -26,43 +27,47 @@ import { host } from "../content/homelab";
 
     <div class="homelab__text">
       <p>
-        Nothing is port-forwarded. Every service is published through a
-        Cloudflare Tunnel, so the only thing the router exposes is nothing at
-        all, and the certificates renew themselves.
+        Nothing is port-forwarded. The way in from outside the flat is Tailscale,
+        tailnet-only: one listener in front of the app, and a subnet route for
+        everything else. The router has nothing open and no hostname here
+        resolves from the internet.
       </p>
       <p class="homelab__fact">Zero ports open on the router.</p>
     </div>
     <div class="homelab__panel">
-      <CloudflareIngress />
+      <TailscaleIngress />
     </div>
 
     <div class="homelab__text">
       <p>
-        One PocketBase instance holds the data behind everything I build: job
-        applications, training sessions, video pipeline runs. Six collections,
-        one backup path, no spreadsheet anywhere.
+        One Postgres cluster holds the data for every project on the box. Each
+        project gets its own database and its own role, so two applications can
+        never touch each other's tables, and the port is bound to loopback where
+        only the host can reach it.
       </p>
-      <p class="homelab__fact num">5 108 records, backed up nightly.</p>
+      <p class="homelab__fact">One database per project, no shared tables.</p>
     </div>
     <div class="homelab__panel">
-      <PocketBaseList />
+      <PostgresTables />
     </div>
 
     <div class="homelab__text">
       <p>
-        And the part that is actually about support: DNS. Most of what a helpdesk
-        does all day is a DNS question wearing a costume. Type a hostname and see
-        what my Pi-hole does with it.
+        And the part that is actually about support: backups. Every database in
+        the cluster is dumped nightly — the list is discovered, not maintained by
+        hand — and once a month one of those dumps is restored into a scratch
+        database to prove it still opens.
       </p>
-      <p class="homelab__fact">13 regex rules across three blocklists.</p>
+      <p class="homelab__fact">A backup nobody restored is a hypothesis.</p>
     </div>
-    <div class="homelab__panel homelab__panel--instrument">
-      <DnsInstrument />
+    <div class="homelab__panel">
+      <BackupLedger />
     </div>
 
     <p class="homelab__note">
-      {host.os}. Every number on this page was read off the machine, not
-      estimated.
+      {host.os}, kernel {host.kernel}, up since {host.uptimeSince}. Read off the
+      machine on {snapshot} — and dated for that reason: the box has no public
+      listener, so this is a photograph, not a dashboard.
     </p>
   </div>
 </section>

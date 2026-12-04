@@ -1,0 +1,24 @@
+---
+import { metrics, host } from "../../content/homelab";
+---
+
+<figure class="frag" data-ui>
+  <div class="frag__head">
+    <span>homelab <b>status</b></span>
+    <span>{host.os}</span>
+  </div>
+
+  <dl class="status__cells">
+    {
+      metrics.map((metric) => (
+        <div class="status__cell">
+          <dt>{metric.label}</dt>
+          <dd>
+            {metric.value}
+            {metric.unit && <small>{metric.unit}</small>}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+</figure>

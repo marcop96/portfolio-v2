@@ -82,12 +82,13 @@ export const ledger: LedgerGroup[] = [
     rows: [
       {
         name: "Homelab",
-        role: "Ubuntu · Docker · Pi-hole · PocketBase · Grafana · Cloudflare Tunnel",
+        role: "Debian · Docker · PostgreSQL · Tailscale",
         year: "ongoing",
         details: [
-          "One old laptop, Ubuntu Server, four containers and no monthly bill.",
-          "Blocking DNS for the whole flat; hosting every project's database.",
-          "Published through Cloudflare Tunnels. Not one port forwarded.",
+          "One old laptop, Debian, two containers and no monthly bill.",
+          "One Postgres cluster, a database and a role per project, the port bound to loopback.",
+          "Nightly dumps validated before they are kept; a monthly drill that restores one into a scratch database.",
+          "Tailscale, tailnet-only. Not one port forwarded, no public hostname.",
         ],
       },
       {
@@ -124,7 +125,6 @@ export const ledger: LedgerGroup[] = [
         year: "2025",
         details: [
           "Sessions, exercises and progress. The only app I open every day.",
-          "Runs on the same PocketBase instance as everything else.",
         ],
       },
       {

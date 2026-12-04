@@ -20,8 +20,7 @@ export const tools: ToolGroup[] = [
     label: "Network",
     rows: [
       { name: "DNS and DHCP", where: "the thing I am called about most" },
-      { name: "Pi-hole", where: "this homelab, 214 days up" },
-      { name: "Cloudflare Tunnel", where: "instead of port forwarding" },
+      { name: "Tailscale", where: "tailnet-only access, subnet router" },
       { name: "LAN diagnostics", where: "office and flat" },
     ],
   },
@@ -29,9 +28,11 @@ export const tools: ToolGroup[] = [
     label: "Containers",
     rows: [
       { name: "Docker", where: "every service on this page" },
-      { name: "Docker Compose", where: "one file per stack" },
+      { name: "Docker Compose", where: "one file per stack, in the repo" },
       { name: "Volumes and restart policies", where: "so it survives a reboot" },
-      { name: "Ubuntu Server", where: "the retired laptop" },
+      { name: "PostgreSQL", where: "one cluster, one database and role per project" },
+      { name: "pg_dump and restore drills", where: "nightly, validated, rehearsed" },
+      { name: "Debian", where: "the laptop in the corner" },
     ],
   },
   {
@@ -49,10 +50,10 @@ export const tools: ToolGroup[] = [
     rows: [
       { name: "Bash", where: "the glue" },
       { name: "Python", where: "scrapers and one-off scripts" },
-      { name: "TypeScript", where: "Job-Hub, REPS" },
+      { name: "TypeScript", where: "Job-Hub" },
       { name: "Vue", where: "the front ends" },
       { name: "Git", where: "everything, this page included" },
-      { name: "Grafana metrics", where: "server and desktop" },
+      { name: "systemd timers", where: "the jobs that must not be forgotten" },
     ],
   },
 ];

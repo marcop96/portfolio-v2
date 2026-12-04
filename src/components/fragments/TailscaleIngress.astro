@@ -4,15 +4,16 @@ import { ingress } from "../../content/homelab";
 
 <figure class="frag" data-ui>
   <div class="frag__head">
-    <span>cloudflared <b>ingress</b></span>
+    <span>tailscale <b>serve</b></span>
     <span>no port forwarding</span>
   </div>
 
   <table class="frag__table">
     <thead>
       <tr>
-        <th scope="col">hostname</th>
+        <th scope="col">reachable at</th>
         <th scope="col" class="is-dim">goes to</th>
+        <th scope="col" class="is-dim is-num">scope</th>
       </tr>
     </thead>
     <tbody>
@@ -21,6 +22,7 @@ import { ingress } from "../../content/homelab";
           <tr>
             <td>{row.host}</td>
             <td class="is-dim">{row.target}</td>
+            <td class="is-dim is-num">{row.note}</td>
           </tr>
         ))
       }

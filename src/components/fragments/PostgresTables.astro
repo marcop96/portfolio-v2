@@ -1,0 +1,29 @@
+---
+import { tables } from "../../content/homelab";
+---
+
+<figure class="frag" data-ui>
+  <div class="frag__head">
+    <span>postgres <b>jobhub</b></span>
+    <span>one cluster, one role per project</span>
+  </div>
+
+  <table class="frag__table">
+    <thead>
+      <tr>
+        <th scope="col">table</th>
+        <th scope="col" class="is-dim is-num">rows</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        tables.map((table) => (
+          <tr>
+            <td>{table.name}</td>
+            <td class="is-dim is-num">{table.rows}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</figure>
