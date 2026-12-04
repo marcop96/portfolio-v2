@@ -1,8 +1,20 @@
+export type LedgerLink = {
+  label: string;
+  href: string;
+};
+
 export type LedgerRow = {
   name: string;
   role: string;
   year: string;
   details: string[];
+  // Only when the thing is actually reachable. A row with no links is a claim
+  // you can only check in the interview, and that is the honest option for
+  // anything private.
+  links?: LedgerLink[];
+  // Rows worth reading without being clicked. Set it when the row *is* the
+  // evidence, because there is no demo to click through to.
+  open?: boolean;
 };
 
 export type LedgerGroup = {
@@ -80,12 +92,29 @@ export const ledger: LedgerGroup[] = [
       },
       {
         name: "Job-Hub",
-        role: "Search automation",
-        year: "2025",
+        role: "Search automation · Postgres · Docker",
+        year: "2025–now",
         details: [
-          "Playwright scrapers pull from eight job portals every day on a GitHub Action.",
-          "Claude scores each posting against my own criteria; PocketBase keeps the board.",
-          "Built because applying by hand is a data problem pretending to be a chore.",
+          "Nine job portals into one board: six with an API, three through a real browser. 328 postings stored, of which the 222 above my own bar are shown; the rest kept and filterable.",
+          "Claude scores every posting against criteria I wrote. A timer scrapes, a Telegram bot reports, one container serves both the API and the interface.",
+          "Runs where I can watch it, which is the point: one container with a memory cap and a healthcheck, a database and a role of its own on the shared Postgres, a nightly dump that is validated before it is kept, and a monthly drill that restores it into a scratch database.",
+          "Three bugs came out of reading one scrape log, not the code: a disabled track that was still being searched, a posting that had never been scored but stored itself as 1 out of 10, and a filter that threw away results after the scoring call had already been paid for.",
+          "Not public, deliberately: it holds my own applications and CVs. No demo, no link.",
+        ],
+        open: true,
+      },
+      {
+        name: "chessv",
+        role: "Python · OpenCV · computer vision",
+        year: "2026",
+        details: [
+          "Reads a chess game off a phone video: finds the board by itself, measures occupancy square by square, then searches legal moves until they explain what the camera saw.",
+          "Output is a legal PGN plus a viewer that steps through the reconstructed position next to the real frame, with the plies it had to infer marked as inferred.",
+          "Proven on a 51-move, 41-minute game: 94% mean per-position match, 77 positions seen and 25 plies filled in where a hand covered the board.",
+        ],
+        links: [
+          { label: "Live demo", href: "https://marcop96.github.io/chessv/" },
+          { label: "Code", href: "https://github.com/marcop96/chessv" },
         ],
       },
       {

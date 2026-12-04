@@ -163,12 +163,22 @@ Arreglado en esa pasada:
 
 Queda pendiente, y necesita datos tuyos:
 
-- [ ] **La página no linkea a ningún proyecto propio.** Es el hallazgo de impacto alto que
-      quedó sin resolver: el ledger nombra Job-Hub, REPS y el pipeline, pero ninguno tiene
-      URL. Un reclutador de IT no puede ver tu código y no hay señal saliente de E-E-A-T.
-      Necesito, para cada uno: repo público, demo viva, o "no es público" (en cuyo caso se
-      deja sin link, honestamente). Archivo: `src/content/ledger.ts`, agregar un campo
-      `url` opcional a cada fila de grupo "Built".
+- [x] ~~**La página no linkea a ningún proyecto propio.**~~ — resuelto el 2026-12-04. `LedgerRow`
+      tiene ahora un campo `links?` y `Ledger.astro` abre por defecto cualquier fila que tenga
+      links, así no quedan escondidos dentro de un `<details>` cerrado. Verificado repo por repo:
+
+      | proyecto | repo | demo | qué se hizo |
+      |---|---|---|---|
+      | **chessv** | público (MIT) | `marcop96.github.io/chessv/`, 200 | fila nueva con los dos links; datos sacados del README y de los dos videos reales, no inventados |
+      | **Job-Hub** | **privado** | ninguna | fila reescrita: Postgres, contenedor en el homelab, timer y bot de Telegram. Ya no dice PocketBase ni GitHub Action |
+      | **REPS**, **pipeline** | — | — | siguen placeholder, ver el ítem de abajo |
+
+      **Por qué Job-Hub no tiene demo, y no debería tenerla:** el repo es privado, la app vive en
+      `192.168.0.100:3001` detrás de Tailscale, y el contenido son mis postulaciones y mis CVs.
+      Hacer público el repo o abrir un túnel para un reclutador es exactamente lo que
+      `homelab/AGENTS.md` §7 prohíbe. La fila queda sin link y lo dice: *"Not public: it holds my
+      own applications and CVs."* Si algún día hay que enseñarla, la salida es una captura o un
+      caso de estudio estático en este sitio, no un demo vivo.
 
 Decisiones que tomé y conviene que sepas:
 

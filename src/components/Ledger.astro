@@ -14,13 +14,32 @@ import { ledger } from "../content/ledger";
           <div class="ledger__group">
             <p class="ledger__group-label">{group.label}</p>
             {group.rows.map((row, rowIndex) => (
-              <details class="ledger__item" open={groupIndex === 0 && rowIndex === 0}>
+              <details
+                class="ledger__item"
+                open={(groupIndex === 0 && rowIndex === 0) ||
+                  Boolean(row.links) ||
+                  Boolean(row.open)}
+              >
                 <summary>
                   <span class="ledger__name">{row.name}</span>
                   <span class="ledger__role">{row.role}</span>
                   <span class="ledger__year">{row.year}</span>
                 </summary>
                 <div class="ledger__detail">
+                  {row.links && (
+                    <p class="ledger__links">
+                      {row.links.map((link) => (
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {link.label}
+                          <span aria-hidden="true"> ↗</span>
+                        </a>
+                      ))}
+                    </p>
+                  )}
                   <ul>
                     {row.details.map((detail) => (
                       <li>{detail}</li>
