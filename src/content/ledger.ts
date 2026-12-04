@@ -12,6 +12,9 @@ export type LedgerRow = {
   // you can only check in the interview, and that is the honest option for
   // anything private.
   links?: LedgerLink[];
+  // Rows worth reading without being clicked. Set it when the row *is* the
+  // evidence, because there is no demo to click through to.
+  open?: boolean;
 };
 
 export type LedgerGroup = {
@@ -89,14 +92,16 @@ export const ledger: LedgerGroup[] = [
       },
       {
         name: "Job-Hub",
-        role: "Search automation",
+        role: "Search automation · Postgres · Docker",
         year: "2025–now",
         details: [
-          "Playwright and API scrapers pull from eight job portals; Claude scores every posting against my own criteria and hides the ones under the bar.",
-          "Runs as a container on the homelab against the shared Postgres, scraper on a timer, Telegram bot for the notifications.",
-          "Built because applying by hand is a data problem pretending to be a chore.",
-          "Not public: it holds my own applications and CVs.",
+          "Nine job portals into one board: six with an API, three through a real browser. 328 postings stored, of which the 222 above my own bar are shown; the rest kept and filterable.",
+          "Claude scores every posting against criteria I wrote. A timer scrapes, a Telegram bot reports, one container serves both the API and the interface.",
+          "Runs where I can watch it, which is the point: one container with a memory cap and a healthcheck, a database and a role of its own on the shared Postgres, a nightly dump that is validated before it is kept, and a monthly drill that restores it into a scratch database.",
+          "Three bugs came out of reading one scrape log, not the code: a disabled track that was still being searched, a posting that had never been scored but stored itself as 1 out of 10, and a filter that threw away results after the scoring call had already been paid for.",
+          "Not public, deliberately: it holds my own applications and CVs. No demo, no link.",
         ],
+        open: true,
       },
       {
         name: "chessv",
