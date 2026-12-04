@@ -17,6 +17,12 @@ Estado del build al 2026-11-01: `lint.mjs` 0 FAIL / 0 WARN · `inspect.mjs` 0 FA
       Vive en `public/cv/marco-pianaroli-cv.pdf`, que es lo que sirve el botón del sitio.
       Regenerar con: `npm run build` → `astro preview` → Chrome `--print-to-pdf` sobre `/cv`.
 
+      **Ojo: el PDF quedó viejo el 2026-12-04.** `src/pages/cv.astro` se corrigió (Debian, dos
+      contenedores, Postgres, backups con drill) pero `public/cv/marco-pianaroli-cv.pdf` todavía
+      contiene el texto anterior: Ubuntu Server, Pi-hole, Grafana, cloudflared, 214 días. No hay
+      Chrome en `laboratorio`, así que regenerarlo es tarea de la Mac:
+      `npm run build` → `astro preview` → Chrome `--print-to-pdf` sobre `/cv`.
+
       Corregido en ese CV: se sacó la mención a Ströer (lo hacía inutilizable en cualquier otra
       empresa), se sacó la certificación de EducaciónIT (no cuenta), se cambió "100% operational
       uptime" por afirmaciones sostenibles, y **se agregó el homelab** (Docker, Pi-hole, Grafana,
@@ -31,35 +37,48 @@ Estado del build al 2026-11-01: `lint.mjs` 0 FAIL / 0 WARN · `inspect.mjs` 0 FA
       catch-all `/(.*) → /` que habría dado 404 a `/cv/*.pdf`; ya está corregido, pero hay que
       confirmar que Vercel no lo esté tomando de un deploy anterior.
 
-- [ ] **Números del homelab.** Todos los puse yo con lo que me contaste. Si alguno es falso,
-      se cae en la primera entrevista. Archivo: `src/content/homelab.ts`
+- [x] ~~**Números del homelab.**~~ — resuelto el 2026-12-04. La tabla entera era falsa, y no
+      solo en los números: describía un stack que **nunca se desplegó**. Marco confirmó que
+      Pi-hole no existe todavía. En la máquina, verificado ese día, hay **dos** contenedores:
+      `homelab-db` (postgres:17-alpine, up 5 d) y `job-hub-app` (up 2 d). Nada de cloudflared,
+      pihole, pocketbase ni grafana.
 
-      | campo | valor actual | ¿correcto? |
-      |---|---|---|
-      | `host.os` | `Ubuntu Server 24.04` | |
-      | `host.uptimeDays` | `214` | |
-      | CPU 24h (`cpuSeries`) | serie inventada, pico 31% | |
-      | `containers[].up` | cloudflared 211d · pihole 214d · pocketbase 189d · grafana 189d | |
-      | `containers[].ports` | pihole `53 · 8053`, pocketbase `8090`, grafana `3000`, cloudflared `–` | |
-      | `ingress[]` | 4 hostnames + catch-all 404 | |
-      | `collections[]` | jobs, applications, workouts, exercises, videos, pipeline_runs | |
-      | registros totales | `5 108` (suma de la tabla, tiene que dar) | |
-      | reglas regex | `13` en tres listas | |
+      Lo que se hizo (`src/content/homelab.ts` reescrito desde `docker ps`, `free`, `df`,
+      `systemctl` y `psql`):
+
+      | antes | ahora |
+      |---|---|
+      | Ubuntu Server 24.04 | Debian 13 (trixie), kernel 6.12 |
+      | 214 días de uptime | 6 días (desde el 27 de noviembre) |
+      | 4 contenedores | 2, con imagen, puerto y uptime reales |
+      | 3.1 de 7.7 GB · 61% de 465 GB | 1.2 de 3.7 GB · 11 de 105 GB |
+      | `cpuSeries` inventada (Grafana) | eliminada: no hay Prometheus ni Grafana en la máquina |
+      | ingress Cloudflare + 4 hostnames | `tailscale serve` (tailnet only) + ruta `192.168.0.0/24` |
+      | 6 colecciones PocketBase, 5 108 registros | 8 tablas PostgreSQL con conteo real (jobs 328, …) |
+      | simulador DNS de Pi-hole | registro de dumps reales + resultado del restore drill del 1 de diciembre |
+
+      **La decisión de diseño que importa:** cada número lleva fecha (`snapshot`) en la página,
+      porque la máquina no tiene listener público y nadie puede comprobarlos en vivo. Sin fecha,
+      esto vuelve a podrirse. **No volver a subir números sin la fecha al lado.**
+
+      Se borraron `CloudflareIngress`, `PocketBaseList`, `DnsInstrument` (con `lib/dns.ts` y
+      `islands/dns-simulator.ts`) y `GrafanaPanel`. Se agregaron `TailscaleIngress`,
+      `PostgresTables`, `BackupLedger` y `StatusPanel` (hero).
 
 ---
 
 ## Alto impacto
 
-- [ ] **Tres fotos con el teléfono.** Es lo único que separa esto de estar terminado, y mata
-      los 2 WARN que quedan (`no-real-pictures`, `no-footage`).
+- [ ] **Dos fotos con el teléfono.** Es lo único que separa esto de estar terminado, y mata
+      el WARN que queda (`no-real-pictures`).
       1. La notebook, apagada o encendida, donde vive.
-      2. La pantalla con Grafana abierto.
-      3. `docker ps` en la terminal.
+      2. `docker ps` en la terminal de esa máquina.
 
-      Con eso: la foto de la notebook reemplaza el `GrafanaPanel` del hero o se suma a la
-      sección del homelab, y una captura real de Grafana se usa como imagen del posteo social.
-      Las fotos van a `src/assets/` y se importan con `astro:assets` (como
-      `marcoprofile.jpg`), así Astro las convierte a webp y les pone width/height.
+      La de la notebook reemplaza el `StatusPanel` del hero, o se suma a la sección del
+      homelab; la de `docker ps` sirve de imagen para el posteo social. Van a `src/assets/` e
+      se importan con `astro:assets` (como `marcoprofile.jpg`), así Astro las convierte a webp
+      y les pone width/height. La captura de Grafana que estaba acá ya no aplica: Grafana no
+      corre en ninguna parte.
 
 - [ ] **Cantidad de equipos en Okapi.** Hoy el copy evita el número a propósito
       ("every laptop in the building"). Si vas a decir un número, tiene que ser uno que
@@ -82,12 +101,10 @@ Estado del build al 2026-11-01: `lint.mjs` 0 FAIL / 0 WARN · `inspect.mjs` 0 FA
       Claude, PocketBase como tablero. Falta lo mismo para los otros dos.
       Archivo: `src/content/ledger.ts` (buscar los `// TODO`).
 
-- [ ] **Reglas reales de Pi-hole.** El simulador corre con 13 reglas que escribí yo, todas
-      con forma `(\.|^)dominio$`. Si exportás los regex de tus listas reales, el simulador
-      pasa de "demo convincente" a "esto es exactamente lo que corre en mi casa".
-      Archivo: `src/lib/dns.ts` → `rules`. Ojo: si agregás reglas con alternancia
-      (`(com|de)`) el toggle de subdominios deja de funcionar bien, porque `baseDomain()` solo
-      sabe leer la forma simple.
+- [x] ~~**Reglas reales de Pi-hole.**~~ — sin objeto. Marco confirmó el 2026-12-04 que Pi-hole
+      no existe todavía, así que el simulador (y `src/lib/dns.ts`) se borró en vez de mejorarse.
+      Era, además, el único JavaScript del sitio. Si algún día montás el Pi-hole, el reemplazo
+      natural en esa ranura no es otro simulador: es el registro de backups que quedó ahí.
 
 ---
 
@@ -103,9 +120,9 @@ Estado del build al 2026-11-01: `lint.mjs` 0 FAIL / 0 WARN · `inspect.mjs` 0 FA
 
 - [ ] **Prueba de teclado a mano.** Lighthouse da 100 en accesibilidad y el DOM verificado está
       bien (un h1, cuatro landmarks, todas las imágenes con alt, un `aria-live`), pero eso cubre
-      solo una parte: el recorrido real con Tab — skip link, el `<details>` de la libreta, el
-      input del simulador, los 3 toggles y los 2 selects — todavía no lo hizo una persona de
-      punta a punta.
+      solo una parte: el recorrido real con Tab — skip link, el `<details>` de la libreta (ahora
+      con links salientes y filas abiertas por defecto) — todavía no lo hizo una persona de
+      punta a punta. El simulador ya no está, así que el recorrido es más corto que antes.
 
 - [x] ~~Lighthouse~~ — medido. Móvil (4x CPU, slow 4G): 100 performance / 100 accessibility /
       100 best-practices / 100 SEO. LCP 0,8 s, CLS 0, TBT 0 ms. Desktop: los mismos 100, LCP 0,2 s.

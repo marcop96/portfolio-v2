@@ -1,8 +1,9 @@
 # Analytics: Umami on the homelab
 
-The site sends analytics to a self-hosted Umami instance on the same Ubuntu
-Server as Pi-hole, PocketBase and Grafana, published through the Cloudflare
-Tunnel that already fronts everything else.
+The site sends analytics to a self-hosted Umami instance on the same Debian box
+as the shared Postgres and Job-Hub, published tailnet-only through Tailscale —
+the plan this document was written for assumed a Cloudflare Tunnel, which no
+longer exists. See `homelab/AGENTS.md` §7 before wiring the DNS record.
 
 Two consequences worth knowing:
 
@@ -18,7 +19,6 @@ Two events are wired, because only two mean anything:
 |---|---|
 | `cv-download` | someone clicks **Download CV (PDF)** |
 | `email` | someone clicks an email link (with `place` = `hero` or `contact`) |
-| `dns-lookup` | someone actually uses the Pi-hole simulator, once per visit |
 | `linkedin`, `github` | outbound clicks |
 
 Visits per month on a page like this will be in the tens. Ignore the page view

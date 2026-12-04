@@ -1,7 +1,7 @@
 ---
 import { site } from "../content/site";
 import { containers, host } from "../content/homelab";
-import GrafanaPanel from "./fragments/GrafanaPanel.astro";
+import StatusPanel from "./fragments/StatusPanel.astro";
 ---
 
 <section class="hero" aria-labelledby="page-title">
@@ -30,7 +30,7 @@ import GrafanaPanel from "./fragments/GrafanaPanel.astro";
     </div>
 
     <div class="hero__aside">
-      <GrafanaPanel />
+      <StatusPanel />
       <div class="hero__status">
         <span><b>{host.uptimeDays}</b> days up</span>
         <span><b>{containers.length}</b> containers</span>

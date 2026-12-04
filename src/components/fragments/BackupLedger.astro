@@ -1,0 +1,45 @@
+---
+import { dumps, drill } from "../../content/homelab";
+
+const last = dumps[dumps.length - 1];
+---
+
+<figure class="frag" data-ui>
+  <div class="frag__head">
+    <span>pg_dump <b>jobhub</b></span>
+    <span>every night, 03:00</span>
+  </div>
+
+  <table class="frag__table">
+    <thead>
+      <tr>
+        <th scope="col">dump</th>
+        <th scope="col" class="is-dim is-num">size</th>
+        <th scope="col" class="is-dim is-num">checked</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        dumps.map((dump, index) => (
+          <tr>
+            <td>{dump.at}</td>
+            <td class="is-dim is-num">{dump.size}</td>
+            <td class="is-dim is-num">{index === dumps.length - 1 ? "today" : "ok"}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+
+  <div class="frag__note">
+    <span>
+      restore drill, {drill.when}: <b>{drill.result}</b>
+    </span>
+    <span class="is-dim">{drill.detail}</span>
+  </div>
+  <p class="frag__caption">
+    Newest: {last.at}, {last.size}. Each dump is written to a temporary name and
+    validated with <code>pg_restore --list</code> before it is renamed, so a
+    truncated file can never look like a good one.
+  </p>
+</figure>
